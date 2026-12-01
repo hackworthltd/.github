@@ -16,6 +16,7 @@ steps:
       - hackworthltd/nix#v2.4.0:
           expr: ".#hydraJobs"
           use-nix-build: "true"
+          nix-build-opts: --print-build-logs --no-update-lock-file --max-jobs 0 --eval-store auto --store ssh-ng://nix-untrusted@remote-builders.nix-daemon.svc.cluster.local:2223?ssh-key=/etc/secrets/ssh/nix-untrusted-ssh-key
           attr-prefix: ".#hydraJobs."
           nix-eval-jobs-args: --workers 4 --max-memory-size 4GiB --flake --force-recurse
           kubernetes-pod-template: nix-ci-template
